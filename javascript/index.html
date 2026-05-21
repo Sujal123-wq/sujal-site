@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For My Wifey ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+background:
+radial-gradient(circle at top,#ffb6d9,#ff82b8,#ff4f93,#b80f5a);
+position:relative;
+}
+/* romantic animated background canvas */
+#bgCanvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+}
+/* glowing background */
+.glow{
+position:absolute;
+width:700px;
+height:700px;
+background:rgba(255,255,255,.12);
+border-radius:50%;
+filter:blur(120px);
+animation:pulse 5s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+/* floating petals */
+.falling-petal{
+position:absolute;
+width:16px;
+height:24px;
+background:linear-gradient(#ffbfd7,#ff69b4);
+border-radius:50% 0 50% 50%;
+opacity:.8;
+pointer-events:none;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+/* hearts */
+.heart{
+position:absolute;
+font-size:20px;
+color:#ffd8ea;
+opacity:.7;
+animation:heartFloat linear infinite;
+pointer-events:none;
+}
+
+@keyframes heartFloat{
+from{
+transform:translateY(100vh);
+opacity:0;
+}
+to{
+transform:translateY(-100px);
+opacity:1;
+}
+}
+
+/* container */
+.container{
+display:flex;
+flex-direction:column;
+align-items:center;
+position:relative;
+z-index:2;
+}
+
+/* bouquet */
+.bouquet{
+position:relative;
+width:430px;
+height:470px;
+}
+
+/* wrapper */
+.wrapper{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:320px;
+height:250px;
+background:
+linear-gradient(145deg,#ffe0ec,#ff9ec7);
+clip-path:polygon(
+10% 0%,
+90% 0%,
+100% 100%,
+0% 100%
+);
+border-radius:20px;
+box-shadow:
+0 0 50px rgba(255,182,193,.8);
+z-index:0;
+}
+
+/* ribbon */
+.ribbon{
+position:absolute;
+bottom:35px;
+left:50%;
+transform:translateX(-50%);
+width:90px;
+height:45px;
+background:#ff4d94;
+border-radius:30px;
+box-shadow:0 0 20px hotpink;
+z-index:2;
+}
+
+.ribbon::before,
+.ribbon::after{
+content:'';
+position:absolute;
+width:55px;
+height:55px;
+background:#ff4d94;
+border-radius:50%;
+top:-5px;
+}
+
+.ribbon::before{
+left:-22px;
+}
+
+.ribbon::after{
+right:-22px;
+}
+
+/* rose */
+.rose{
+position:absolute;
+transform:scale(0);
+animation:bloom 1.8s forwards ease;
+z-index:5;
+}
+
+@keyframes bloom{
+0%{
+transform:scale(0) rotate(-180deg);
+opacity:0;
+}
+100%{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.flower{
+position:relative;
+width:90px;
+height:90px;
+filter:drop-shadow(0 0 15px rgba(255,105,180,.7));
+}
+
+.petal{
+position:absolute;
+width:38px;
+height:54px;
+background:
+radial-gradient(circle at top,
+#ffe5ef,
+#ff9bc2 40%,
+#ff4d94 75%,
+#d81b60);
+border-radius:50% 50% 45% 45%;
+transform-origin:bottom center;
+box-shadow:
+inset 0 2px 10px rgba(255,255,255,.5),
+0 5px 12px rgba(255,20,147,.4);
+}
+
+.p1{top:0; left:26px;}
+.p2{top:18px; left:6px; transform:rotate(-50deg);}
+.p3{top:18px; right:6px; transform:rotate(50deg);}
+.p4{bottom:5px; left:26px; transform:rotate(180deg);}
+.p5{top:28px; left:20px; transform:rotate(-90deg);}
+.p6{top:28px; right:20px; transform:rotate(90deg);}
+
+/* clickable center */
+.center{
+position:absolute;
+width:34px;
+height:34px;
+border-radius:50%;
+background:
+radial-gradient(circle,
+#fff,
+#ffc9df,
+#ff5ca4);
+top:28px;
+left:28px;
+cursor:pointer;
+box-shadow:0 0 20px hotpink;
+z-index:999;
+transition:.3s;
+}
+
+.center:hover{
+transform:scale(1.2);
+}
+
+/* stem */
+.stem{
+position:absolute;
+width:5px;
+background:#2e7d32;
+border-radius:10px;
+transform-origin:top;
+z-index:1;
+}
+
+/* text */
+.message{
+text-align:center;
+color:white;
+margin-top:10px;
+z-index:10;
+}
+
+.message h1{
+font-size:58px;
+font-family:'Great Vibes',cursive;
+text-shadow:0 0 20px rgba(255,255,255,.8);
+}
+
+.message p{
+font-size:18px;
+max-width:500px;
+padding:0 20px;
+}
+
+/* music button */
+.music-btn{
+margin-top:18px;
+padding:12px 26px;
+border:none;
+border-radius:40px;
+background:#ff4d94;
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 20px hotpink;
+}
+
+.btn-group{
+display:flex;
+gap:15px;
+margin-top:18px;
+justify-content:center;
+align-items:center;
+}
+
+.flower-btn{
+padding:12px 26px;
+border:none;
+border-radius:40px;
+background:linear-gradient(145deg,#ffb6d9,#ff4d94);
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 20px hotpink;
+transition:0.3s;
+}
+
+.flower-btn:hover{
+transform:scale(1.1);
+}
+
+/* popup */
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+display:flex;
+justify-content:center;
+align-items:center;
+backdrop-filter:blur(10px);
+opacity:0;
+visibility:hidden;
+transition:.4s;
+z-index:99999;
+}
+
+.popup.show{
+opacity:1;
+visibility:visible;
+}
+
+.popup-card{
+position:relative;
+width:340px;
+background:
+linear-gradient(145deg,#ffe5ef,#ffb6d5);
+border-radius:30px;
+padding:25px;
+text-align:center;
+box-shadow:0 0 40px hotpink;
+animation:pop .4s ease;
+}
+
+@keyframes pop{
+from{
+transform:scale(.5);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.popup-card img{
+width:170px;
+height:170px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 25px hotpink;
+margin-bottom:15px;
+}
+
+.popup-card h2{
+color:#d81b60;
+margin-bottom:10px;
+}
+
+.popup-card p{
+color:#6e2247;
+line-height:1.8;
+}
+
+.close{
+position:absolute;
+right:20px;
+top:15px;
+font-size:22px;
+cursor:pointer;
+}
+
+@media(max-width:768px){
+.bouquet{
+transform:scale(.78);
+}
+.message h1{
+font-size:42px;
+}
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="glow"></div>
+
+<div class="container">
+
+<div class="bouquet" id="bouquet">
+<div class="wrapper"></div>
+<div class="ribbon"></div>
+</div>
+
+<div class="message">
+
+<div class="btn-group">
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵 Romantic Music
+</button>
+
+<button class="flower-btn" onclick="goLovePage()">
+🌸
+</button>
+
+</div>
+</div>
+
+</div>
+
+<!-- popup -->
+<div class="popup" id="popup">
+
+<div class="popup-card">
+
+<div class="close" onclick="closePopup()">✖</div>
+
+<img src="img1.jpg">
+
+<h2>For My Wifey ❤️</h2>
+
+<p>
+Every rose carries a piece of my love for you,
+wifey 🌹❤️
+<br><br>
+You make my world beautiful every single day ✨
+</p>
+
+</div>
+</div>
+
+<audio id="music" loop>
+<source src="romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const bouquet=document.getElementById("bouquet");
+
+/* rose positions */
+const positions=[
+[170,10],[120,40],[220,40],
+[70,90],[150,85],[240,90],
+[40,150],[110,145],[180,145],[250,145],
+[80,210],[160,200],[240,210],
+[120,260],[200,260]
+];
+
+function goLovePage(){
+window.location.href = "iloveyou.html";
+}
+
+function createRose(x, y, delay, rotate, mediaSrc){
+
+const rose=document.createElement('div');
+rose.className='rose';
+
+rose.style.left=x+'px';
+rose.style.top=y+'px';
+rose.style.animationDelay=delay+'s';
+rose.style.transform=`rotate(${rotate}deg)`;
+
+/* store media in each flower */
+rose.dataset.media = JSON.stringify(mediaSrc);
+
+rose.innerHTML=`
+<div class="flower">
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="petal p5"></div>
+<div class="petal p6"></div>
+<div class="center"></div>
+</div>
+`;
+
+const stem=document.createElement('div');
+stem.className='stem';
+
+stem.style.height=(320-y)+'px';
+stem.style.left=(x+40)+'px';
+stem.style.top=(y+65)+'px';
+stem.style.transform=`rotate(${(x-200)/12}deg)`;
+
+bouquet.appendChild(stem);
+bouquet.appendChild(rose);
+}
+const mediaList = [
+{type:"img", src:"img7.png", msg:"this is how we would be if we were animals ❤️"},
+{type:"img", src:"img2.jpg", msg:"you are the best thing that ever happened to me and i am so grateful to have you in my life ❤️ "},
+{type:"video", src:"video1.mp4", msg:" timi risako bela mood off vako bela sadai yesari nai kiss tight hug garera timro mood thik banauxu😘😘"},
+{type:"video", src:"video7.mp4", msg:"This is how I fall for you every time I see you or think about you.😘"},
+{type:"img", src:"img9.png", msg:"I love you like swan love their mates❤️❤️❤️"},
+{type:"img", src:"img10.png", msg:"this is how i wann treat you babe😘😘"},
+{type:"img", src:"img12.png", msg:"timi bujdainau hola tara this is how i see you you are so special to me❤️"},
+{type:"img", src:"img6.jpg", msg:"khai k xa timto aakha ma sadai herera basna man lagxa😍"},
+{type:"img", src:"img13.png", msg:"sabaile afno partner lai moon vanxa tara you are you are my sun k babe sun jastai hot😂😅😅 my whole wolrd revolves around you ❤️"},
+{type:"img", src:"img14.png", msg:"this is how i am with you and without you ❤️"},
+{type:"video", src:"video2.mp4", msg:"sadai yestai gift haru didai garxu purai body vari😁😘😘"},
+{type:"video", src:"video3.mp4", msg:"timlai kei vako bela sadai yo vanda badi care garxu 🤗🥰"},
+{type:"video", src:"video4.mp4", msg:"sadai timro haat ma yesari nai nail polish mehendi lagayera i will show you my love for you babe 😘"},
+{type:"img", src:"img15.png", msg:"this is how i have imagined our future together ❤️"},
+{type:"img", src:"img16.jpg", msg:"I love you endlessly ❤️"}
+];
+
+positions.forEach((p,i)=>{
+createRose(
+p[0],
+p[1],
+i*.25,
+Math.random()*18-9,
+mediaList[i]
+);
+});
+
+
+
+function closePopup(){
+document
+.getElementById("popup")
+.classList.remove("show");
+}
+
+/* petals */
+function createPetal(){
+
+const petal=
+document.createElement('div');
+
+petal.className='falling-petal';
+
+petal.style.left=
+Math.random()*window.innerWidth+'px';
+
+petal.style.animationDuration=
+(5+Math.random()*6)+'s';
+
+document.body.appendChild(petal);
+
+setTimeout(()=>{
+petal.remove();
+},10000);
+}
+
+setInterval(createPetal,250);
+
+/* hearts */
+function createHeart(){
+
+const heart=
+document.createElement('div');
+
+heart.className='heart';
+heart.innerHTML='❤';
+
+heart.style.left=
+Math.random()*window.innerWidth+'px';
+
+heart.style.fontSize=
+(16+Math.random()*30)+'px';
+
+heart.style.animationDuration=
+(5+Math.random()*5)+'s';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+}
+
+setInterval(createHeart,700);
+
+/* music */
+function toggleMusic(){
+const music=
+document.getElementById('music');
+
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+
+/* popup */
+document.addEventListener("click",function(e){
+
+if(e.target.classList.contains("center")){
+
+const rose = e.target.closest(".rose");
+const data = JSON.parse(rose.dataset.media);
+
+const popupCard = document.querySelector(".popup-card");
+
+if(data.type === "video"){
+popupCard.innerHTML = `
+<div class="close" onclick="closePopup()">✖</div>
+<video src="${data.src}" controls autoplay style="width:100%;border-radius:20px;"></video>
+<h2>For My Wifey ❤️</h2>
+<p>${data.msg}</p>
+`;
+}else{
+popupCard.innerHTML = `
+<div class="close" onclick="closePopup()">✖</div>
+<img src="${data.src}">
+<h2>For My Wifey ❤️</h2>
+<p>${data.msg}</p>
+`;
+}
+
+document.getElementById("popup").classList.add("show");
+}
+});
+
+/* ===== CURSOR PETAL EFFECT ===== */
+document.addEventListener("mousemove", function(e){
+
+    createCursorPetal(e.clientX, e.clientY);
+
+});
+
+function createCursorPetal(x, y){
+
+    const petal = document.createElement("div");
+
+    petal.style.position = "fixed";
+    petal.style.left = x + "px";
+    petal.style.top = y + "px";
+    petal.style.width = "12px";
+    petal.style.height = "18px";
+    petal.style.background = "linear-gradient(#ffb6d9,#ff4d94)";
+    petal.style.borderRadius = "50% 0 50% 50%";
+    petal.style.opacity = "0.8";
+    petal.style.pointerEvents = "none";
+    petal.style.zIndex = "9999";
+    petal.style.transform = "rotate(" + Math.random()*360 + "deg)";
+
+    document.body.appendChild(petal);
+
+    petal.animate([
+        { transform: "translate(0,0) scale(1)", opacity: 1 },
+        { transform: "translate("+(Math.random()*60-30)+"px, 120px) scale(0)", opacity: 0 }
+    ], {
+        duration: 1200,
+        easing: "ease-out"
+    });
+
+    setTimeout(()=> petal.remove(), 1200);
+}
+
+</script>
+
+<canvas id="bgCanvas"></canvas>
+
+</body>
+
+</html>
